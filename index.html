@@ -211,7 +211,7 @@
             <circle cx="12" cy="10" r="3"></circle>
           </svg>
         </span>
-        <select id="city-select" aria-label="Select City">
+        <select id="city-select" autocomplete="off" aria-label="Select City">
           <option value="" disabled selected>Choose city...</option>
           <option value="riyadh">Riyadh</option>
         </select>
@@ -341,10 +341,23 @@
 
   <script>
     const citySelect = document.getElementById('city-select');
+
+    function resetCitySelect() {
+      if (citySelect) {
+        citySelect.selectedIndex = 0;
+        citySelect.value = '';
+      }
+    }
+
+    // Reset on initial load and when returning via browser Back/Forward cache (bfcache)
+    window.addEventListener('pageshow', resetCitySelect);
+    resetCitySelect();
+
     citySelect.addEventListener('change', (e) => {
       const city = e.target.value;
       if (city) {
-        window.location.href = `https://${city}.godeals.me`; 
+        resetCitySelect();
+        window.location.href = `https://${city}.godeals.me`;
       }
     });
   </script>
